@@ -1,0 +1,20 @@
+id: AutoDeploy
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.log.Log
+    message: Hello World! 🚀
+  - id: teste1
+    type: io.kestra.plugin.scripts.python.Commands
+    containerImage: python:3.11-slim
+    beforeCommands:
+    # - pip install python-dotenv  (caso seu main.py exija isso para rodar)
+    # - pip install -r requirements.txt
+    - echo "Preparando ambiente..."
+    # ISSO AQUI RESOLVE O ERRO: Habilita o compartilhamento dos arquivos do Namespace com o container
+    namespaceFiles:
+      enabled: true
+    # Comando principal que chama o seu arquivo
+    commands:
+      - python main.py
